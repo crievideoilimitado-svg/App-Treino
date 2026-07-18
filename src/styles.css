@@ -1,0 +1,192 @@
+/* ===========================================================================
+   Treino + Proteína — tema escuro, mobile-first, uso com uma mão.
+   Direção visual (spec §8): fundo escuro, o NÚMERO é o herói, tudo o mais
+   fica quieto em cinza, uma cor de destaque só = "progrediu".
+   =========================================================================== */
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #151515;
+  --surface-2: #1e1e1e;
+  --line: #2a2a2a;
+  --text: #f2f2f2;
+  --muted: #7c7c7c;
+  --muted-2: #555;
+  --accent: #b8ff2f;      /* único destaque: "progrediu" */
+  --accent-dim: #6f8f28;
+  --danger: #ff5a4d;
+  --warn: #ffb020;
+  --tap: 56px;            /* alvo mínimo de toque */
+  --radius: 14px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; color: inherit; cursor: pointer; }
+input, textarea, select { font-family: inherit; }
+
+/* Layout base ------------------------------------------------------------- */
+.app { min-height: 100%; display: flex; flex-direction: column; }
+.screen {
+  flex: 1;
+  padding: calc(var(--safe-t) + 14px) 16px calc(88px + var(--safe-b)) 16px;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+}
+.screen-title { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 2px 0 16px; }
+.section-title { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 24px 0 10px; }
+
+/* Cartões ----------------------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.card.tap { min-height: var(--tap); display: flex; align-items: center; gap: 12px; }
+.row { display: flex; align-items: center; gap: 12px; }
+.row.between { justify-content: space-between; }
+.grow { flex: 1; min-width: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.tiny { font-size: 12px; }
+.accent { color: var(--accent); }
+.danger { color: var(--danger); }
+.warn { color: var(--warn); }
+.center { text-align: center; }
+.truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* O número herói ---------------------------------------------------------- */
+.hero-num {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.hero-num.up { color: var(--accent); }
+.big-num { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.unit { font-size: 18px; font-weight: 600; color: var(--muted); }
+
+/* Botões ------------------------------------------------------------------ */
+.btn {
+  min-height: var(--tap);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 0 18px;
+  font-size: 16px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+.btn:active { transform: scale(0.98); }
+.btn.primary { background: var(--accent); color: #0a0a0a; border-color: var(--accent); font-weight: 800; }
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--danger); border-color: var(--danger); background: transparent; }
+.btn.sm { min-height: 44px; font-size: 14px; padding: 0 12px; width: auto; }
+.btn:disabled { opacity: .4; }
+
+/* Stepper +/- ------------------------------------------------------------- */
+.stepper { display: flex; align-items: stretch; gap: 10px; }
+.stepper button {
+  width: var(--tap); min-width: var(--tap); height: var(--tap);
+  font-size: 30px; font-weight: 700; line-height: 1;
+  border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--surface-2); color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+}
+.stepper button:active { background: var(--line); }
+.stepper .value {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  min-height: var(--tap);
+}
+.stepper .value .n { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.05; }
+.stepper .value .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+
+/* Barra de proteína ------------------------------------------------------- */
+.pbar-wrap { margin-bottom: 6px; }
+.pbar { height: 16px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+.pbar > span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .25s ease; }
+.pbar.done > span { background: var(--accent); }
+
+/* Grade de alimentos ------------------------------------------------------ */
+.food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.food-btn {
+  min-height: 74px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--surface); color: var(--text);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: 8px 6px; text-align: center;
+}
+.food-btn:active { background: var(--surface-2); }
+.food-btn .fn { font-size: 13px; font-weight: 600; line-height: 1.1; }
+.food-btn .fp { font-size: 12px; color: var(--muted); }
+.food-btn.barato { border-color: var(--accent-dim); }
+
+/* Nav inferior ------------------------------------------------------------ */
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: flex; justify-content: space-around;
+  background: rgba(10,10,10,.92);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
+  padding-bottom: var(--safe-b);
+}
+.bottom-nav button {
+  flex: 1; background: none; border: none; color: var(--muted);
+  min-height: var(--tap); padding: 8px 0 6px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px;
+  text-transform: uppercase; letter-spacing: .05em;
+}
+.bottom-nav button.active { color: var(--accent); }
+.bottom-nav .ico { font-size: 20px; line-height: 1; }
+
+/* Diversos ---------------------------------------------------------------- */
+.field { width: 100%; min-height: var(--tap); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); padding: 0 14px; font-size: 17px; }
+textarea.field { padding: 12px 14px; min-height: 96px; resize: vertical; line-height: 1.4; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.pill.up { color: var(--accent); border-color: var(--accent-dim); }
+.pill.stag { color: var(--warn); border-color: var(--warn); }
+.divider { height: 1px; background: var(--line); margin: 16px 0; }
+.notice { border: 1px solid var(--warn); color: var(--warn); background: rgba(255,176,32,.08); border-radius: var(--radius); padding: 12px 14px; font-size: 14px; margin: 12px 0; }
+.notice.info { border-color: var(--line); color: var(--muted); background: var(--surface); }
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.link { color: var(--accent); background: none; border: none; padding: 6px 0; font-weight: 600; }
+.spinner { width: 20px; height: 20px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.fade { animation: fade .18s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.empty { text-align: center; color: var(--muted); padding: 40px 12px; font-size: 15px; }
+
+/* Cronômetro de descanso -------------------------------------------------- */
+.rest-timer {
+  position: fixed; left: 16px; right: 16px; bottom: calc(76px + var(--safe-b)); z-index: 25;
+  background: var(--surface-2); border: 1px solid var(--accent-dim); border-radius: var(--radius);
+  padding: 12px 16px; display: flex; align-items: center; gap: 14px; max-width: 608px; margin: 0 auto;
+}
+.rest-timer .t { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); }
+.rest-timer.done .t { color: var(--warn); }
+
+svg text { font-family: inherit; }
