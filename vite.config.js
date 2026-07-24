@@ -15,6 +15,7 @@ export default defineConfig({
         name: 'Treino + Proteína',
         short_name: 'Treino',
         description: 'App pessoal de treino, progressão de carga e meta de proteína.',
+        lang: 'pt-BR',
         theme_color: '#0a0a0a',
         background_color: '#0a0a0a',
         display: 'standalone',
